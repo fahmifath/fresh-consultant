@@ -60,6 +60,40 @@ function fresh_enqueue_script( string $handle, string $relative_path, array $dep
 }
 
 /**
+ * Builds localized configuration passed to client-side form scripts.
+ *
+ * @return array<string, mixed>
+ */
+function fresh_get_client_config(): array {
+	$prefill_title = '';
+	$prefill_slug  = '';
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only training prefill.
+	if ( isset( $_GET['training'] ) ) {
+		$candidate = sanitize_title( wp_unslash( $_GET['training'] ) );
+		if ( '' !== $candidate ) {
+			$training = fresh_get_training_repository()->find_by_slug( $candidate );
+			if ( $training instanceof Fresh_Training ) {
+				$prefill_title = $training->title;
+				$prefill_slug  = $training->slug;
+			}
+		}
+	}
+
+	return array(
+		'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+		'nonce'       => wp_create_nonce( 'fresh_registration' ),
+		'steps'       => fresh_get_registration_steps(),
+		'quickFields' => fresh_get_quick_form_fields(),
+		'messages'    => fresh_get_registration_messages(),
+		'prefill'     => array(
+			'training_title' => $prefill_title,
+			'training_slug'  => $prefill_slug,
+		),
+	);
+}
+
+/**
  * Enqueues global styles and prepares hooks for per-page assets.
  */
 function fresh_enqueue_assets(): void {
@@ -76,6 +110,9 @@ function fresh_enqueue_assets(): void {
 		fresh_enqueue_script( 'fresh-training-detail', 'assets/js/training-detail.js', array( 'fresh-core' ) );
 	} elseif ( is_page( 'registration' ) || is_page_template( 'page-registration.php' ) ) {
 		fresh_enqueue_style( 'fresh-registration', 'assets/css/registration.css', array( 'fresh-components' ) );
+		fresh_enqueue_script( 'fresh-form-validation', 'assets/js/form-validation.js', array( 'fresh-core' ) );
+		fresh_enqueue_script( 'fresh-registration', 'assets/js/registration.js', array( 'fresh-core', 'fresh-form-validation' ) );
+		wp_localize_script( 'fresh-form-validation', 'freshConfig', fresh_get_client_config() );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'fresh_enqueue_assets' );
