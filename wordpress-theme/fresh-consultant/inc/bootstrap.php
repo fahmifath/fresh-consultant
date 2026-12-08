@@ -15,6 +15,13 @@ $fresh_modules = array(
 	'/inc/setup/theme-setup.php',
 	'/inc/setup/assets.php',
 	'/inc/helpers/icons.php',
+	'/inc/helpers/formatters.php',
+	'/inc/data/class-training.php',
+	'/inc/data/interface-training-repository.php',
+	'/inc/data/mock/trainings.php',
+	'/inc/data/class-mock-training-repository.php',
+	'/inc/data/site-info.php',
+	'/inc/data/factory.php',
 );
 
 foreach ( $fresh_modules as $fresh_module ) {
