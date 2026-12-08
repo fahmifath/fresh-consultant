@@ -1,0 +1,238 @@
+/* Registration Page (P3) Specific Styles */
+.page-registration .site-main {
+  background: var(--color-bg-page);
+  padding: 198px 0 138px;
+}
+
+.registration-card {
+  display: grid;
+  grid-template-columns: 378px 1fr;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: #fff;
+  min-height: 531px;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* Left Promotional Panel */
+.registration-panel {
+  background: var(--gradient-registration-panel);
+  color: #fff;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.registration-panel::before,
+.registration-panel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.registration-panel::before {
+  right: -160px;
+  top: 150px;
+  width: 340px;
+  height: 340px;
+  border: 24px solid rgba(255, 255, 255, 0.17);
+}
+
+.registration-panel::after {
+  right: -100px;
+  bottom: 20px;
+  width: 250px;
+  height: 250px;
+  border: 18px solid rgba(255, 255, 255, 0.13);
+}
+
+.registration-panel__title {
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.registration-panel__subtitle {
+  font: 400 18px/26px var(--font-body);
+}
+
+.registration-panel__worker {
+  position: absolute;
+  bottom: 0;
+  left: 47px;
+  width: 308px;
+  height: 344px;
+  z-index: 1;
+}
+
+.registration-panel__worker-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Right Wizard Content */
+.registration-content {
+  padding: 46px 26px 24px 24px;
+}
+
+.registration-wizard__title {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+.registration-progress {
+  display: flex;
+  gap: 15px;
+  margin: 13px 0 0;
+}
+
+.registration-progress__segment {
+  flex: 1;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--color-progress-track);
+  position: relative;
+  overflow: hidden;
+}
+
+.registration-progress__segment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-success);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.registration-progress__segment.is-active::after {
+  transform: scaleX(1);
+}
+
+.registration-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font: 400 12px/18px var(--font-body);
+  margin-top: 13px;
+}
+
+.registration-wizard__section-title {
+  color: var(--color-form-title);
+  font: 500 18px/22px var(--font-heading);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);
+  margin: 44px 0 0;
+}
+
+.registration-step {
+  display: none;
+}
+
+.registration-step.is-active {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  margin-top: 24px;
+}
+
+.registration-step__field {
+  margin-bottom: 25px;
+}
+
+.registration-step__field--full {
+  grid-column: 1 / -1;
+}
+
+.registration-step .form-field__label {
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.registration-wizard__feedback {
+  margin: 4px 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.registration-wizard__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 19px;
+}
+
+.registration-wizard__prev {
+  height: 45px;
+  padding: 0 20px;
+  font-size: 13px;
+}
+
+.registration-wizard__next {
+  width: 143px;
+  height: 45px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.registration-wizard__next.is-submit {
+  width: auto;
+  padding: 0 22px;
+}
+
+.registration-wizard__next.is-submit .button__arrow {
+  display: none;
+}
+
+/* Success Panel */
+.registration-success {
+  display: none;
+  text-align: center;
+  padding: 90px 0;
+}
+
+.registration-success.is-active {
+  display: block;
+}
+
+.registration-success__icon {
+  width: 84px;
+  height: 84px;
+  fill: none;
+  stroke: var(--color-success);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin: 0 auto;
+}
+
+.registration-success__icon circle {
+  stroke-dasharray: 60;
+}
+
+.registration-success__icon path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 0;
+}
+
+.registration-success__title {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 20px 0 8px;
+}
+
+.registration-success__text {
+  color: var(--color-muted);
+  font-size: 14px;
+}

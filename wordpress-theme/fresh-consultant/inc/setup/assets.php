@@ -70,6 +70,8 @@ function fresh_enqueue_assets(): void {
 		fresh_enqueue_style( 'fresh-home', 'assets/css/home.css', array( 'fresh-components' ) );
 	} elseif ( ! is_404() && ( is_singular( 'training' ) || '' !== (string) get_query_var( 'fresh_training', '' ) ) ) {
 		fresh_enqueue_style( 'fresh-training-detail', 'assets/css/training-detail.css', array( 'fresh-components' ) );
+	} elseif ( is_page( 'registration' ) || is_page_template( 'page-registration.php' ) ) {
+		fresh_enqueue_style( 'fresh-registration', 'assets/css/registration.css', array( 'fresh-components' ) );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'fresh_enqueue_assets' );

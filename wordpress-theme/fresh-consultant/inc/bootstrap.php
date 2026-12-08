@@ -24,6 +24,7 @@ $fresh_modules = array(
 	'/inc/data/class-mock-training-repository.php',
 	'/inc/data/site-info.php',
 	'/inc/data/factory.php',
+	'/inc/registration/steps.php',
 );
 
 foreach ( $fresh_modules as $fresh_module ) {
