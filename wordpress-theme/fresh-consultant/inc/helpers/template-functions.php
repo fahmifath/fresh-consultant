@@ -18,6 +18,22 @@ function fresh_get_training_url( string $slug ): string {
 }
 
 /**
+ * Builds the registration page URL with an optional preselected training slug.
+ *
+ * @param string $training_slug Optional training slug for prefilling the registration form.
+ * @return string
+ */
+function fresh_get_registration_url( string $training_slug = '' ): string {
+	$url = home_url( user_trailingslashit( 'registration' ) );
+
+	if ( '' !== $training_slug ) {
+		$url = add_query_arg( 'training', $training_slug, $url );
+	}
+
+	return $url;
+}
+
+/**
  * Reads, sanitizes, and whitelists catalog GET parameters against repository filter options.
  *
  * @param Fresh_Training_Repository $repository Training repository instance.
