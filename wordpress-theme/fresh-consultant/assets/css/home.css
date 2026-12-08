@@ -118,6 +118,57 @@
   flex-wrap: wrap;
 }
 
+.filter-dropdown {
+  position: relative;
+}
+
+.filter-dropdown > summary {
+  list-style: none;
+}
+
+.filter-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-dropdown[open] > summary .icon {
+  transform: rotate(180deg);
+}
+
+.filter-dropdown > summary .icon {
+  transition: transform 0.25s;
+}
+
+.filter-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 196px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: var(--shadow-card-hover);
+  z-index: 15;
+}
+
+.filter-dropdown__option {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--color-text-list);
+  transition: background 0.15s, color 0.15s;
+}
+
+.filter-dropdown__option:hover,
+.filter-dropdown__option.is-active {
+  background: var(--color-bg-notice);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
 /* Training Catalog Sections */
 .training-section {
   display: flow-root;
