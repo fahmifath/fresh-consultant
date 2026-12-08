@@ -43,3 +43,23 @@ function fresh_theme_setup(): void {
 	add_image_size( 'fresh-hero-detail', 493, 362, true );
 }
 add_action( 'after_setup_theme', 'fresh_theme_setup' );
+
+/**
+ * Adds page-specific body classes for styling header variants and page layouts.
+ *
+ * @param string[] $classes Existing body classes.
+ * @return string[]
+ */
+function fresh_body_classes( array $classes ): array {
+	if ( is_front_page() ) {
+		$classes[] = 'has-overlay-header';
+		$classes[] = 'page-home';
+	} elseif ( ! is_404() && ( is_singular( 'training' ) || '' !== (string) get_query_var( 'fresh_training', '' ) ) ) {
+		$classes[] = 'page-training-detail';
+	} elseif ( is_page( 'registration' ) || is_page_template( 'page-registration.php' ) ) {
+		$classes[] = 'page-registration';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'fresh_body_classes' );

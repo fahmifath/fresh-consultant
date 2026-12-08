@@ -14,6 +14,7 @@ $fresh_modules = array(
 	'/inc/config.php',
 	'/inc/setup/theme-setup.php',
 	'/inc/setup/assets.php',
+	'/inc/setup/activation.php',
 	'/inc/helpers/icons.php',
 	'/inc/helpers/formatters.php',
 	'/inc/data/class-training.php',
@@ -28,6 +29,13 @@ foreach ( $fresh_modules as $fresh_module ) {
 	$fresh_module_path = get_template_directory() . $fresh_module;
 	if ( file_exists( $fresh_module_path ) ) {
 		require_once $fresh_module_path;
+	}
+}
+
+if ( defined( 'FRESH_DATA_SOURCE' ) && 'mock' === FRESH_DATA_SOURCE ) {
+	$fresh_mock_route = get_template_directory() . '/inc/routing/training-detail-route.php';
+	if ( file_exists( $fresh_mock_route ) ) {
+		require_once $fresh_mock_route;
 	}
 }
 
