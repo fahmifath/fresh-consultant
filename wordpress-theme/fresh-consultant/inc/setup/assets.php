@@ -111,7 +111,8 @@ function fresh_enqueue_assets(): void {
 	} elseif ( is_page( 'registration' ) || is_page_template( 'page-registration.php' ) ) {
 		fresh_enqueue_style( 'fresh-registration', 'assets/css/registration.css', array( 'fresh-components' ) );
 		fresh_enqueue_script( 'fresh-form-validation', 'assets/js/form-validation.js', array( 'fresh-core' ) );
-		fresh_enqueue_script( 'fresh-registration', 'assets/js/registration.js', array( 'fresh-core', 'fresh-form-validation' ) );
+		fresh_enqueue_script( 'fresh-form-submit', 'assets/js/form-submit.js', array( 'fresh-core' ) );
+		fresh_enqueue_script( 'fresh-registration', 'assets/js/registration.js', array( 'fresh-core', 'fresh-form-validation', 'fresh-form-submit' ) );
 		wp_localize_script( 'fresh-form-validation', 'freshConfig', fresh_get_client_config() );
 	}
 }

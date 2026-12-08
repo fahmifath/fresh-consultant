@@ -25,6 +25,10 @@ $fresh_modules = array(
 	'/inc/data/site-info.php',
 	'/inc/data/factory.php',
 	'/inc/registration/steps.php',
+	'/inc/registration/interface-registration-storage.php',
+	'/inc/registration/class-null-registration-storage.php',
+	'/inc/registration/class-registration-validator.php',
+	'/inc/registration/ajax-handler.php',
 );
 
 foreach ( $fresh_modules as $fresh_module ) {

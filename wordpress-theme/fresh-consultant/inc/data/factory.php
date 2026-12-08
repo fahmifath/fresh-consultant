@@ -46,10 +46,21 @@ function fresh_get_training_repository(): Fresh_Training_Repository {
 /**
  * Returns the active registration storage singleton according to FRESH_REGISTRATION_STORAGE.
  *
- * @return mixed
+ * @return Fresh_Registration_Storage
  */
-function fresh_get_registration_storage() {
+function fresh_get_registration_storage(): Fresh_Registration_Storage {
+	static $instance = null;
+
+	if ( null !== $instance ) {
+		return $instance;
+	}
+
 	$storage = defined( 'FRESH_REGISTRATION_STORAGE' ) ? FRESH_REGISTRATION_STORAGE : 'null';
+
+	if ( 'wordpress' === $storage && class_exists( 'Fresh_WP_Registration_Storage' ) ) {
+		$instance = new Fresh_WP_Registration_Storage();
+		return $instance;
+	}
 
 	if ( 'null' !== $storage && 'wordpress' !== $storage ) {
 		_doing_it_wrong(
@@ -63,6 +74,7 @@ function fresh_get_registration_storage() {
 		);
 	}
 
-	// TODO: Return Fresh_Registration_Storage instance in step 13.
-	return null;
+	$instance = new Fresh_Null_Registration_Storage();
+
+	return $instance;
 }
