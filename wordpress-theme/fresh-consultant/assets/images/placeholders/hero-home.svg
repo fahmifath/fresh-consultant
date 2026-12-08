@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="650" viewBox="0 0 1440 650" fill="none">
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#434b5b"/>
+      <stop offset="100%" stop-color="#1b2131"/>
+    </linearGradient>
+    <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="650" fill="url(#hero-bg)"/>
+  <rect width="1440" height="650" fill="url(#hero-grid)"/>
+  <circle cx="1010" cy="377" r="90" fill="rgba(216,163,90,0.22)"/>
+  <text x="1360" y="618" text-anchor="end" fill="rgba(255,255,255,0.35)" font-family="Inter, sans-serif" font-size="14" font-weight="500">1440 × 650</text>
+</svg>

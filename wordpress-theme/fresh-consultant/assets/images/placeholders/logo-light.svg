@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="65" viewBox="0 0 127 65" fill="none">
+  <g transform="rotate(-8 63.5 32.5)">
+    <path d="M12 19C26 6 101 6 115 19" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85" fill="none"/>
+    <path d="M12 46C26 59 101 59 115 46" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85" fill="none"/>
+  </g>
+  <text x="63.5" y="34" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="25" letter-spacing="2">FRESH</text>
+  <text x="63.5" y="51" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="15" font-weight="900">Consultant</text>
+</svg>

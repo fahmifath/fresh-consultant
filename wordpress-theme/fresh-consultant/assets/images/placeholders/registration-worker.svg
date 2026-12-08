@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="308" height="344" viewBox="0 0 308 344" fill="none">
+  <defs>
+    <linearGradient id="worker-coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24396b"/>
+      <stop offset="100%" stop-color="#17274b"/>
+    </linearGradient>
+    <pattern id="worker-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="308" height="344" fill="url(#worker-grid)"/>
+  <path d="M0 344V284C0 206.68 62.68 144 140 144H168C245.32 144 308 206.68 308 284V344H0Z" fill="url(#worker-coat)"/>
+  <ellipse cx="144" cy="104" rx="40" ry="52" fill="#e3b490"/>
+  <ellipse cx="144" cy="40" rx="64" ry="44" fill="#ffffff"/>
+  <g transform="rotate(16 254 226)">
+    <rect x="206" y="164" width="96" height="124" rx="8" fill="#3b3b3d" stroke="#59595c" stroke-width="5"/>
+  </g>
+  <text x="154" y="324" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="Inter, sans-serif" font-size="12" font-weight="500">308 × 344</text>
+</svg>

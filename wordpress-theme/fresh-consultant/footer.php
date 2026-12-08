@@ -6,6 +6,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+get_template_part( 'template-parts/global/icon-sprite' );
 ?>
 <?php wp_footer(); ?>
 </body>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="493" height="362" viewBox="0 0 493 362" fill="none">
+  <defs>
+    <linearGradient id="detail-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5fc"/>
+      <stop offset="100%" stop-color="#c6dbee"/>
+    </linearGradient>
+    <pattern id="detail-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="rgba(29,78,163,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="493" height="362" fill="url(#detail-bg)"/>
+  <rect width="493" height="362" fill="url(#detail-grid)"/>
+  <ellipse cx="178" cy="290" rx="95" ry="105" fill="#f97316" opacity="0.82"/>
+  <ellipse cx="345" cy="285" rx="95" ry="112" fill="#f59e0b" opacity="0.82"/>
+  <ellipse cx="178" cy="138" rx="40" ry="34" fill="#f4f4f4"/>
+  <ellipse cx="345" cy="120" rx="40" ry="34" fill="#f4f4f4"/>
+  <rect x="186" y="164" width="121" height="34" rx="17" fill="rgba(0,13,39,0.55)"/>
+  <text x="246.5" y="186" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="500">493 × 362</text>
+</svg>

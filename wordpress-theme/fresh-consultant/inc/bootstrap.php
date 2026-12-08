@@ -12,6 +12,9 @@ defined( 'ABSPATH' ) || exit;
 
 $fresh_modules = array(
 	'/inc/config.php',
+	'/inc/setup/theme-setup.php',
+	'/inc/setup/assets.php',
+	'/inc/helpers/icons.php',
 );
 
 foreach ( $fresh_modules as $fresh_module ) {

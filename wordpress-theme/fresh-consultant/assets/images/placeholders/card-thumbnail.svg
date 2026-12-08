@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="114" viewBox="0 0 104 114" fill="none">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5fc"/>
+      <stop offset="100%" stop-color="#c6dbee"/>
+    </linearGradient>
+    <pattern id="card-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M14 0H0V14" fill="none" stroke="rgba(29,78,163,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="104" height="114" fill="url(#card-bg)"/>
+  <rect width="104" height="114" fill="url(#card-grid)"/>
+  <ellipse cx="37" cy="91" rx="21" ry="34" fill="#f97316" opacity="0.88"/>
+  <ellipse cx="73" cy="89" rx="21" ry="36" fill="#f59e0b" opacity="0.88"/>
+  <ellipse cx="37" cy="43" rx="9" ry="10" fill="#f4f4f4"/>
+  <ellipse cx="73" cy="38" rx="9" ry="10" fill="#f4f4f4"/>
+  <text x="52" y="106" text-anchor="middle" fill="rgba(0,13,39,0.55)" font-family="Inter, sans-serif" font-size="10" font-weight="600">104 × 114</text>
+</svg>

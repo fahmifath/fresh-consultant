@@ -1,0 +1,237 @@
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/montserrat-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Colors */
+  --color-primary: #1D4EA3;
+  --color-primary-dark: #163D82;
+  --color-navy: #000D27;
+  --color-navy-table: #000E28;
+  --color-bg-page: #F8FAFC;
+  --color-bg-tint: #E8EEF8;
+  --color-bg-band: #F8FAF7;
+  --color-bg-notice: #F1F5FB;
+  --color-bg-accordion: #F9FAFC;
+  --color-bg-accordion-header: #F6F7FA;
+  --color-bg-box: #FBFBFC;
+  --color-text: #0A0A0A;
+  --color-text-heading: #262626;
+  --color-text-title: #3F3F46;
+  --color-text-body: #6B7280;
+  --color-text-list: #4B5563;
+  --color-muted: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-border-input: #D4D4D4;
+  --color-success: #22C55E;
+  --color-progress-track: #E5E5E5;
+  --color-form-title: #001598;
+  --color-divider: #E2E2E2;
+  --color-footer-divider: #40495B;
+  --color-footer-heading: #7495D3;
+  --color-danger: #EF4444;
+  --gradient-registration-panel: linear-gradient(#000E29, #071D45 40%, #1C4CA0);
+
+  /* Typography */
+  --font-heading: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Spacing, radii, shadows */
+  --container-max: 1280px;
+  --container-gutter: clamp(16px, 5.5556vw, 80px);
+  --container-width: min(100% - 2 * var(--container-gutter), var(--container-max));
+  --radius-pill: 999px;
+  --radius-card: 14px;
+  --radius-panel: 16px;
+  --radius-form-card: 18px;
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 14px 28px rgba(15, 23, 42, 0.14);
+  --shadow-button-hover: 0 8px 18px rgba(29, 78, 163, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font: 15px/1.6 var(--font-body);
+  color: var(--color-text);
+  background: #fff;
+}
+
+h1,
+h2,
+h3,
+.button {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: var(--container-width);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Animation keyframes */
+@keyframes fresh-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fresh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes fresh-hero-zoom {
+  from {
+    filter: brightness(0.8);
+  }
+}
+
+@keyframes fresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fresh-accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fresh-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fresh-step-slide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes fresh-draw-circle {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fresh-draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

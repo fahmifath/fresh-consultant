@@ -1,0 +1,92 @@
+<?php
+/**
+ * Asset enqueuing and font preloading.
+ *
+ * @package Fresh_Consultant
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Resolves the cache-busting version of a theme asset from its modification time.
+ *
+ * @param string $relative_path Relative path within the theme directory.
+ * @return string|int
+ */
+function fresh_get_asset_version( string $relative_path ) {
+	$file_path = get_theme_file_path( $relative_path );
+
+	if ( file_exists( $file_path ) ) {
+		return filemtime( $file_path );
+	}
+
+	return FRESH_VERSION;
+}
+
+/**
+ * Enqueues a stylesheet from the theme directory with filemtime versioning.
+ *
+ * @param string   $handle        Stylesheet handle.
+ * @param string   $relative_path Relative path within the theme directory.
+ * @param string[] $deps          Optional dependency handles.
+ */
+function fresh_enqueue_style( string $handle, string $relative_path, array $deps = array() ): void {
+	wp_enqueue_style(
+		$handle,
+		get_theme_file_uri( $relative_path ),
+		$deps,
+		fresh_get_asset_version( $relative_path )
+	);
+}
+
+/**
+ * Enqueues a deferred script from the theme directory with filemtime versioning.
+ *
+ * @param string   $handle        Script handle.
+ * @param string   $relative_path Relative path within the theme directory.
+ * @param string[] $deps          Optional dependency handles.
+ */
+function fresh_enqueue_script( string $handle, string $relative_path, array $deps = array() ): void {
+	wp_enqueue_script(
+		$handle,
+		get_theme_file_uri( $relative_path ),
+		$deps,
+		fresh_get_asset_version( $relative_path ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+
+/**
+ * Enqueues global styles and prepares hooks for per-page assets.
+ */
+function fresh_enqueue_assets(): void {
+	fresh_enqueue_style( 'fresh-base', 'assets/css/base.css' );
+	fresh_enqueue_style( 'fresh-components', 'assets/css/components.css', array( 'fresh-base' ) );
+}
+add_action( 'wp_enqueue_scripts', 'fresh_enqueue_assets' );
+
+/**
+ * Preloads primary self-hosted font files in the document head.
+ */
+function fresh_preload_fonts(): void {
+	$preloaded_fonts = array(
+		'assets/fonts/montserrat-latin-600-normal.woff2',
+		'assets/fonts/montserrat-latin-500-normal.woff2',
+		'assets/fonts/inter-latin-400-normal.woff2',
+		'assets/fonts/inter-latin-500-normal.woff2',
+	);
+
+	foreach ( $preloaded_fonts as $font_path ) {
+		if ( ! file_exists( get_theme_file_path( $font_path ) ) ) {
+			continue;
+		}
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( $font_path ) )
+		);
+	}
+}
+add_action( 'wp_head', 'fresh_preload_fonts', 1 );
