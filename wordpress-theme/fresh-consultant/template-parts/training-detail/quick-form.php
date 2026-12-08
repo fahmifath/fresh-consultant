@@ -11,51 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 $fresh_training = $args['training'] ?? null;
 $fresh_slug     = ( $fresh_training instanceof Fresh_Training ) ? $fresh_training->slug : '';
-
-$fresh_fields = array(
-	array(
-		'name'        => 'full_name',
-		'label'       => __( 'Nama Lengkap', 'fresh-consultant' ),
-		'type'        => 'text',
-		'placeholder' => __( 'Masukkan nama lengkap Anda', 'fresh-consultant' ),
-		'required'    => true,
-	),
-	array(
-		'name'        => 'company_name',
-		'label'       => __( 'Nama Perusahaan', 'fresh-consultant' ),
-		'type'        => 'text',
-		'placeholder' => __( 'Masukkan nama perusahaan', 'fresh-consultant' ),
-		'required'    => true,
-	),
-	array(
-		'name'        => 'email',
-		'label'       => __( 'Email', 'fresh-consultant' ),
-		'type'        => 'email',
-		'placeholder' => __( 'Masukkan email Anda', 'fresh-consultant' ),
-		'required'    => true,
-	),
-	array(
-		'name'        => 'phone',
-		'label'       => __( 'No Hp', 'fresh-consultant' ),
-		'type'        => 'tel',
-		'placeholder' => __( 'Masukkan nomor HP Anda', 'fresh-consultant' ),
-		'required'    => true,
-	),
-	array(
-		'name'        => 'training_title',
-		'label'       => __( 'Judul Pelatihan', 'fresh-consultant' ),
-		'type'        => 'text',
-		'placeholder' => __( 'Masukkan judul pelatihan', 'fresh-consultant' ),
-		'required'    => true,
-	),
-	array(
-		'name'        => 'message',
-		'label'       => __( 'Pesan', 'fresh-consultant' ),
-		'type'        => 'text',
-		'placeholder' => __( 'Tulis pesan Anda', 'fresh-consultant' ),
-		'required'    => true,
-	),
-);
+$fresh_title    = ( $fresh_training instanceof Fresh_Training ) ? $fresh_training->title : '';
+$fresh_fields   = fresh_get_quick_form_fields();
 ?>
 <aside class="detail-sidebar" aria-label="<?php echo esc_attr__( 'Formulir pendaftaran cepat', 'fresh-consultant' ); ?>">
 	<form class="quick-form reveal" id="fresh-quick-form" method="post" action="#" novalidate>
@@ -69,6 +26,7 @@ $fresh_fields = array(
 
 		<?php
 		foreach ( $fresh_fields as $fresh_field ) {
+			$fresh_value = ( 'training_title' === $fresh_field['name'] ) ? $fresh_title : '';
 			get_template_part(
 				'template-parts/components/form-field',
 				null,
@@ -77,7 +35,7 @@ $fresh_fields = array(
 					array(
 						'id'          => 'fresh-quick-' . sanitize_key( $fresh_field['name'] ),
 						'field_class' => 'quick-form__field',
-						'value'       => '',
+						'value'       => $fresh_value,
 						'error'       => '',
 					)
 				)
