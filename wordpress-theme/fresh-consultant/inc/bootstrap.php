@@ -1,0 +1,53 @@
+<?php
+/**
+ * Theme bootstrapper.
+ *
+ * Loads active theme modules in order and conditionally loads integration
+ * modules when configured to use WordPress storage/data sources.
+ *
+ * @package Fresh_Consultant
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$fresh_modules = array(
+	'/inc/config.php',
+);
+
+foreach ( $fresh_modules as $fresh_module ) {
+	$fresh_module_path = get_template_directory() . $fresh_module;
+	if ( file_exists( $fresh_module_path ) ) {
+		require_once $fresh_module_path;
+	}
+}
+
+$fresh_integration_modules = array();
+
+if ( defined( 'FRESH_DATA_SOURCE' ) && 'wordpress' === FRESH_DATA_SOURCE ) {
+	$fresh_integration_modules = array_merge(
+		$fresh_integration_modules,
+		array(
+			'/inc/integration/post-types.php',
+			'/inc/integration/meta-fields.php',
+			'/inc/integration/class-wp-training-repository.php',
+		)
+	);
+}
+
+if ( defined( 'FRESH_REGISTRATION_STORAGE' ) && 'wordpress' === FRESH_REGISTRATION_STORAGE ) {
+	$fresh_integration_modules = array_merge(
+		$fresh_integration_modules,
+		array(
+			'/inc/integration/post-types.php',
+			'/inc/integration/class-wp-registration-storage.php',
+			'/inc/integration/admin-menu.php',
+		)
+	);
+}
+
+foreach ( array_unique( $fresh_integration_modules ) as $fresh_integration_module ) {
+	$fresh_integration_path = get_template_directory() . $fresh_integration_module;
+	if ( file_exists( $fresh_integration_path ) ) {
+		require_once $fresh_integration_path;
+	}
+}
