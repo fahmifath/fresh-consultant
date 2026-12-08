@@ -1,0 +1,20 @@
+/wp-admin/
+/wp-includes/
+/wp-content/uploads/
+/wp-content/plugins/
+wp-config.php
+
+# Log dan cache
+debug.log
+*.log
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Berkas lokal
+.env
+*.zip
