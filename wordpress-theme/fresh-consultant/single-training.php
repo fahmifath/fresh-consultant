@@ -16,10 +16,12 @@ $fresh_training = '' !== $fresh_slug ? fresh_get_training_repository()->find_by_
 
 get_header();
 ?>
-<main id="main-content">
-	<?php if ( $fresh_training instanceof Fresh_Training ) : ?>
-		<h1><?php echo esc_html( $fresh_training->title ); ?></h1>
-	<?php endif; ?>
+<main id="main-content" style="padding:140px 0 80px;">
+	<div class="container">
+		<?php if ( $fresh_training instanceof Fresh_Training ) : ?>
+			<h1><?php echo esc_html( $fresh_training->title ); ?></h1>
+		<?php endif; ?>
+	</div>
 </main>
 <?php
 get_footer();
