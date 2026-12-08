@@ -17,6 +17,7 @@ $fresh_modules = array(
 	'/inc/setup/activation.php',
 	'/inc/helpers/icons.php',
 	'/inc/helpers/formatters.php',
+	'/inc/helpers/template-functions.php',
 	'/inc/data/class-training.php',
 	'/inc/data/interface-training-repository.php',
 	'/inc/data/mock/trainings.php',
