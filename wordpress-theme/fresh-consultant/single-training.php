@@ -57,7 +57,7 @@ get_header();
 		?>
 		<div class="container detail-layout">
 			<div class="detail-main">
-				<section id="overview" class="detail-section">
+				<section id="overview" class="detail-section reveal">
 					<h2 class="detail-section__title"><?php esc_html_e( 'Tentang Pelatihan', 'fresh-consultant' ); ?></h2>
 					<p class="detail-about"><?php echo esc_html( $fresh_training->about ); ?></p>
 				</section>

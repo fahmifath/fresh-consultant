@@ -21,7 +21,7 @@ if ( empty( $fresh_related ) ) {
 ?>
 <section class="detail-related">
 	<div class="container">
-		<h2 class="detail-related__title"><?php esc_html_e( 'Pelatihan yang Mungkin Anda Butuhkan', 'fresh-consultant' ); ?></h2>
+		<h2 class="detail-related__title reveal"><?php esc_html_e( 'Pelatihan yang Mungkin Anda Butuhkan', 'fresh-consultant' ); ?></h2>
 		<div class="training-grid">
 			<?php
 			foreach ( $fresh_related as $fresh_related_item ) {

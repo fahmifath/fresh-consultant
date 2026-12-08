@@ -63,7 +63,7 @@ $fresh_filter_groups = array(
 			<?php endif; ?>
 		<?php endforeach; ?>
 
-		<div class="home-search">
+		<div class="home-search reveal">
 			<label class="home-search__field" for="fresh-search-input">
 				<?php fresh_icon( 'search' ); ?>
 				<span class="sr-only"><?php esc_html_e( 'Cari pelatihan atau kompetensi', 'fresh-consultant' ); ?></span>
@@ -81,7 +81,7 @@ $fresh_filter_groups = array(
 			</button>
 		</div>
 
-		<div class="home-filters" aria-label="<?php echo esc_attr__( 'Filter pelatihan', 'fresh-consultant' ); ?>">
+		<div class="home-filters reveal" aria-label="<?php echo esc_attr__( 'Filter pelatihan', 'fresh-consultant' ); ?>">
 			<?php foreach ( $fresh_filter_groups as $fresh_group ) : ?>
 				<?php
 				$fresh_param        = $fresh_group['param'];

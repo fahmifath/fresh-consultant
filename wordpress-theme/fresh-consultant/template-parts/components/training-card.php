@@ -19,7 +19,7 @@ $fresh_badge      = fresh_get_delivery_method_badge( $fresh_training->delivery_m
 $fresh_meta_line  = sprintf( '%s | %s', $fresh_training->category, $fresh_training->location );
 $fresh_date_label = fresh_format_date( $fresh_training->start_date );
 ?>
-<a class="training-card" href="<?php echo esc_url( $fresh_card_url ); ?>">
+<a class="training-card reveal" href="<?php echo esc_url( $fresh_card_url ); ?>">
 	<div class="training-card__thumb">
 		<span class="training-card__badge"><?php echo esc_html( $fresh_badge ); ?></span>
 		<img

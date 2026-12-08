@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 $fresh_schedules = is_array( $args['schedules'] ?? null ) ? $args['schedules'] : array();
 ?>
-<section id="schedule" class="detail-section detail-section--last">
+<section id="schedule" class="detail-section detail-section--last reveal">
 	<h2 class="detail-section__title"><?php esc_html_e( 'Jadwal Pelatihan Tersedia', 'fresh-consultant' ); ?></h2>
 	<div class="schedule-table-wrap">
 		<div class="schedule-table" role="table" aria-label="<?php echo esc_attr__( 'Jadwal Pelatihan Tersedia', 'fresh-consultant' ); ?>">

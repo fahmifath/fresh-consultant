@@ -58,7 +58,7 @@ $fresh_fields = array(
 );
 ?>
 <aside class="detail-sidebar" aria-label="<?php echo esc_attr__( 'Formulir pendaftaran cepat', 'fresh-consultant' ); ?>">
-	<form class="quick-form" id="fresh-quick-form" method="post" action="#" novalidate>
+	<form class="quick-form reveal" id="fresh-quick-form" method="post" action="#" novalidate>
 		<input type="hidden" name="form_type" value="quick">
 		<input type="hidden" name="training_slug" value="<?php echo esc_attr( $fresh_slug ); ?>">
 

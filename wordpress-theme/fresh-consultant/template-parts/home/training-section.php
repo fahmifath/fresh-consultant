@@ -22,7 +22,7 @@ if ( $fresh_tinted ) {
 ?>
 <section id="<?php echo esc_attr( $fresh_section_id ); ?>" class="<?php echo esc_attr( $fresh_section_class ); ?>">
 	<div class="container">
-		<h2 class="training-section__title"><?php echo esc_html( $fresh_title ); ?></h2>
+		<h2 class="training-section__title reveal"><?php echo esc_html( $fresh_title ); ?></h2>
 
 		<?php if ( ! empty( $fresh_items ) ) : ?>
 			<div class="training-grid">

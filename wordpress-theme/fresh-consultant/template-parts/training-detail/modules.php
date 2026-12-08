@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 $fresh_modules = is_array( $args['modules'] ?? null ) ? $args['modules'] : array();
 ?>
-<section id="curriculum" class="detail-section">
+<section id="curriculum" class="detail-section reveal">
 	<h2 class="detail-section__title"><?php esc_html_e( 'Modul yang Dipelajari', 'fresh-consultant' ); ?></h2>
 	<?php
 	foreach ( $fresh_modules as $fresh_group ) {
