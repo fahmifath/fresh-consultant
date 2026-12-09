@@ -25,7 +25,7 @@ $fresh_register_url = fresh_get_registration_url( $fresh_training->slug );
 				<span><?php echo esc_html( $fresh_training->certification_note ); ?></span>
 			</div>
 		<?php endif; ?>
-		<a class="button button--compact" href="<?php echo esc_url( $fresh_register_url ); ?>">
+		<a class="button" href="<?php echo esc_url( $fresh_register_url ); ?>">
 			<?php esc_html_e( 'Daftar Pelatihan Sekarang', 'fresh-consultant' ); ?>
 		</a>
 	</div>

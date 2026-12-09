@@ -7,15 +7,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fresh_hero_image = get_theme_file_uri( 'assets/images/placeholders/hero-home.svg' );
+$fresh_hero_image = get_theme_file_uri( 'assets/images/photos/hero-home.jpg' );
 ?>
 <section class="home-hero">
 	<img
 		class="home-hero__image"
 		src="<?php echo esc_url( $fresh_hero_image ); ?>"
 		alt=""
-		width="1440"
-		height="650"
+		width="1000"
+		height="667"
 	>
 	<div class="container home-hero__content">
 		<p class="home-hero__label"><?php esc_html_e( 'Program Pelatihan', 'fresh-consultant' ); ?></p>

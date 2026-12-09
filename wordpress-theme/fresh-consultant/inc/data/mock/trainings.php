@@ -102,8 +102,8 @@ function fresh_get_mock_trainings(): array {
 		return $cached;
 	}
 
-	$thumbnail_url  = get_theme_file_uri( 'assets/images/placeholders/card-thumbnail.svg' );
-	$hero_image_url = get_theme_file_uri( 'assets/images/placeholders/hero-detail.svg' );
+	$thumbnail_url  = get_theme_file_uri( 'assets/images/photos/training-photo.jpg' );
+	$hero_image_url = get_theme_file_uri( 'assets/images/photos/training-photo.jpg' );
 
 	$tkbt_about = __( 'Terjatuh dari ketinggian adalah salah satu penyebab kematian paling umum di lokasi konstruksi, tetapi dalam setiap jenis usaha, bekerja di ketinggian adalah kegiatan berisiko tinggi. Bekerja dari tangga, perancah dan platform adalah contoh yang jelas, tetapi ada banyak kegiatan yang lebih di mana orang dituntut untuk bekerja di ketinggian. Contohnya termasuk bekerja pada atap dan di atas tangki, lubang dan struktur. Pelatihan ini dirancang untuk membekali pekerja dengan pengetahuan dan keterampilan untuk bekerja dengan aman dalam setiap situasi ketinggian. Peserta akan mempelajari identifikasi bahaya, pengendalian risiko, penggunaan alat pelindung diri, serta prosedur kerja aman dan penyelamatan darurat sesuai ketentuan yang berlaku di lingkungan proyek bangunan bertingkat.', 'fresh-consultant' );
 

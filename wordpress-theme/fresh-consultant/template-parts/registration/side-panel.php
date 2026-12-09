@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fresh_worker_image = get_theme_file_uri( 'assets/images/placeholders/registration-worker.svg' );
+$fresh_worker_image = get_theme_file_uri( 'assets/images/photos/registration-worker.webp' );
 ?>
 <aside class="registration-panel">
 	<h1 class="registration-panel__title">
@@ -21,8 +21,8 @@ $fresh_worker_image = get_theme_file_uri( 'assets/images/placeholders/registrati
 			class="registration-panel__worker-img"
 			src="<?php echo esc_url( $fresh_worker_image ); ?>"
 			alt=""
-			width="308"
-			height="344"
+			width="431"
+			height="550"
 		>
 	</div>
 </aside>

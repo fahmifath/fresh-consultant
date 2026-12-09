@@ -26,8 +26,8 @@ $fresh_date_label = fresh_format_date( $fresh_training->start_date );
 			class="training-card__image"
 			src="<?php echo esc_url( $fresh_training->thumbnail_url ); ?>"
 			alt=""
-			width="104"
-			height="114"
+			width="100"
+			height="100"
 			loading="lazy"
 		>
 	</div>

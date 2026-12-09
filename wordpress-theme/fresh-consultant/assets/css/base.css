@@ -59,17 +59,17 @@
   --color-primary: #1D4EA3;
   --color-primary-dark: #163D82;
   --color-navy: #000D27;
-  --color-navy-table: #000E28;
+  --color-navy-table: #141B34;
   --color-bg-page: #F8FAFC;
   --color-bg-tint: #E8EEF8;
   --color-bg-band: #F8FAF7;
-  --color-bg-notice: #F1F5FB;
-  --color-bg-accordion: #F9FAFC;
-  --color-bg-accordion-header: #F6F7FA;
-  --color-bg-box: #FBFBFC;
+  --color-bg-notice: #E8EEF8;
+  --color-bg-accordion: #F8FAFC;
+  --color-bg-accordion-header: #F1F5F9;
+  --color-bg-box: #F8FAFC;
   --color-text: #0A0A0A;
   --color-text-heading: #262626;
-  --color-text-title: #3F3F46;
+  --color-text-title: #141B34;
   --color-text-body: #6B7280;
   --color-text-list: #4B5563;
   --color-muted: #9CA3AF;
@@ -77,12 +77,12 @@
   --color-border-input: #D4D4D4;
   --color-success: #22C55E;
   --color-progress-track: #E5E5E5;
-  --color-form-title: #001598;
+  --color-form-title: #1D4EA3;
   --color-divider: #E2E2E2;
   --color-footer-divider: #40495B;
   --color-footer-heading: #7495D3;
   --color-danger: #EF4444;
-  --gradient-registration-panel: linear-gradient(#000E29, #071D45 40%, #1C4CA0);
+  --gradient-registration-panel: linear-gradient(180deg, #000D28 0%, #071D45 45%, #1A489C 100%);
 
   /* Typography */
   --font-heading: 'Montserrat', 'Inter', system-ui, sans-serif;
@@ -117,6 +117,7 @@ body {
   font: 15px/1.6 var(--font-body);
   color: var(--color-text);
   background: #fff;
+  overflow-x: clip;
 }
 
 h1,
