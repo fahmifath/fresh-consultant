@@ -52,7 +52,7 @@
         setActiveTab(targetId);
         lockSpyUntil = Date.now() + 700;
 
-        var top = section.getBoundingClientRect().top + window.scrollY - 24;
+        var top = section.getBoundingClientRect().top + window.scrollY - 112;
         window.scrollTo({
           top: Math.max(0, top),
           behavior: Fresh.prefersReducedMotion() ? 'auto' : 'smooth'

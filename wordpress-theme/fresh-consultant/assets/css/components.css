@@ -175,18 +175,34 @@ main {
 
 /* Site Header */
 .site-header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   height: 88px;
-  z-index: 20;
+  z-index: 40;
+  background: #fff;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+body.admin-bar .site-header {
+  top: 32px;
 }
 
 body.has-overlay-header .site-header {
+  background: transparent;
   color: #fff;
 }
 
 body.page-registration .site-header {
   background: var(--color-bg-page);
+}
+
+.site-header.is-scrolled,
+body.has-overlay-header .site-header.is-scrolled,
+body.page-registration .site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  color: var(--color-text);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
 }
 
 .site-header__inner {
@@ -214,6 +230,18 @@ body.page-registration .site-header {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.site-logo--light.site-logo--header .site-logo__image--dark {
+  display: none;
+}
+
+.site-header.is-scrolled .site-logo--light.site-logo--header .site-logo__image--light {
+  display: none;
+}
+
+.site-header.is-scrolled .site-logo--light.site-logo--header .site-logo__image--dark {
+  display: block;
 }
 
 .site-logo--footer {
@@ -365,6 +393,10 @@ body.page-registration .site-header {
 
 body.has-overlay-header .site-header__search {
   border-color: rgba(255, 255, 255, 0.45);
+}
+
+body.has-overlay-header .site-header.is-scrolled .site-header__search {
+  border-color: var(--color-border);
 }
 
 .site-header__menu-toggle {
@@ -956,6 +988,10 @@ body.has-overlay-header .site-header__search {
     border-color: rgba(255, 255, 255, 0.45);
   }
 
+  body.has-overlay-header .site-header.is-scrolled .site-header__menu-toggle {
+    border-color: var(--color-border);
+  }
+
   .site-header__menu-bars {
     position: relative;
     display: block;
@@ -1006,6 +1042,8 @@ body.has-overlay-header .site-header__search {
     top: 88px;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
     margin-left: 0;
     background: #fff;
     color: var(--color-text);
@@ -1148,5 +1186,17 @@ body.has-overlay-header .site-header__search {
     margin: 48px 0 64px;
     gap: 8px;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .site-header {
+    top: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.admin-bar .site-header.is-scrolled {
+    top: 0;
   }
 }

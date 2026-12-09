@@ -209,7 +209,22 @@
     }
   }
 
+  function initStickyHeader() {
+    var header = Fresh.qs('.site-header');
+    if (!header) {
+      return;
+    }
+
+    function syncScrolledState() {
+      header.classList.toggle('is-scrolled', window.scrollY > 16);
+    }
+
+    syncScrolledState();
+    Fresh.on(window, 'scroll', syncScrolledState, { passive: true });
+  }
+
   Fresh.onReady(function () {
+    initStickyHeader();
     initDropdowns();
     initFilterDropdowns();
     initMobileMenu();

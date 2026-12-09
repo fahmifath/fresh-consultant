@@ -130,7 +130,7 @@
 
 .detail-section {
   margin-bottom: 51px;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 112px;
 }
 
 .detail-section--last {
@@ -194,7 +194,7 @@
 /* Quick Form Sidebar */
 .detail-sidebar {
   position: sticky;
-  top: 24px;
+  top: 112px;
   margin-top: -9px;
 }
 
