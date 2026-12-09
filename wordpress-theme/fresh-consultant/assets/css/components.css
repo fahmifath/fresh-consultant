@@ -897,6 +897,29 @@ body.has-overlay-header .site-header__search {
   color: var(--color-text-body);
 }
 
+/* 404 Not Found Section */
+.not-found {
+  padding: 184px 0 112px;
+  text-align: center;
+  background: var(--color-bg-page);
+}
+
+.not-found__title {
+  font-size: 34px;
+  line-height: 44px;
+  font-weight: 600;
+  color: var(--color-text-title);
+  margin-bottom: 16px;
+}
+
+.not-found__text {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--color-text-body);
+}
+
 /* Responsive (Tablet <= 1000px & Mobile <= 640px) */
 @media (max-width: 1000px) {
   .site-header__inner {
