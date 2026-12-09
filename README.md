@@ -33,17 +33,13 @@ Prasyarat: WordPress 6.x lokal (LocalWP, Docker, XAMPP, atau sejenisnya) dengan 
 
 1. Klon repositori:
    ```bash
-   git clone <url-repositori>
+   git clone https://github.com/fahmifath/fresh-consultant.git
    ```
-2. Salin atau buat symlink folder theme:
+2. Salin folder theme ke wp-content/themes
    ```bash
    cp -r wordpress-theme/fresh-consultant /path/ke/wordpress/wp-content/themes/
    ```
-3. Disarankan mengaktifkan debugging di `wp-config.php`:
-   ```php
-   define( 'WP_DEBUG', true );
-   define( 'WP_DEBUG_LOG', true );
-   ```
+3. Aktifkan theme di WordPress Dashboard.
 
 ## Aktivasi Theme
 
