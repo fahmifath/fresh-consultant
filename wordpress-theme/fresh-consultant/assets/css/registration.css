@@ -257,3 +257,53 @@
     stroke-dashoffset: 0;
   }
 }
+
+@media (max-width: 1000px) {
+  .registration-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .registration-panel {
+    min-height: 340px;
+    padding-bottom: 220px;
+  }
+
+  .registration-panel__title,
+  .registration-panel__subtitle {
+    position: relative;
+    z-index: 2;
+  }
+
+  .registration-panel__worker {
+    left: auto;
+    right: 16px;
+    width: 240px;
+    max-width: calc(100% - 32px);
+    height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-registration .site-main {
+    padding: 110px 0 64px;
+  }
+
+  .registration-content {
+    padding: 28px 20px;
+  }
+
+  .registration-step.is-active {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-wizard__actions {
+    flex-wrap: wrap;
+  }
+
+  .registration-wizard__prev,
+  .registration-wizard__next {
+    flex: 1;
+    width: auto;
+  }
+}
