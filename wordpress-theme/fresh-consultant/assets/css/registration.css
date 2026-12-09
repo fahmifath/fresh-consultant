@@ -52,10 +52,12 @@
   line-height: 44px;
   font-weight: 600;
   margin-bottom: 16px;
+  animation: fresh-fade-up 0.7s backwards;
 }
 
 .registration-panel__subtitle {
   font: 400 18px/26px var(--font-body);
+  animation: fresh-fade-up 0.7s 0.15s backwards;
 }
 
 .registration-panel__worker {
@@ -65,6 +67,7 @@
   width: 308px;
   height: 344px;
   z-index: 1;
+  animation: fresh-float 4s ease-in-out infinite;
 }
 
 .registration-panel__worker-img {
@@ -138,6 +141,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 0 24px;
   margin-top: 24px;
+  animation: fresh-step-slide 0.5s;
 }
 
 .registration-step__field {
@@ -202,6 +206,7 @@
 
 .registration-success.is-active {
   display: block;
+  animation: fresh-step-slide 0.5s;
 }
 
 .registration-success__icon {
@@ -217,11 +222,20 @@
 
 .registration-success__icon circle {
   stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+}
+
+.registration-success.is-active .registration-success__icon circle {
+  animation: fresh-draw-circle 0.8s ease forwards;
 }
 
 .registration-success__icon path {
   stroke-dasharray: 20;
-  stroke-dashoffset: 0;
+  stroke-dashoffset: 20;
+}
+
+.registration-success.is-active .registration-success__icon path {
+  animation: fresh-draw-check 0.5s 0.7s ease forwards;
 }
 
 .registration-success__title {
@@ -235,4 +249,11 @@
 .registration-success__text {
   color: var(--color-muted);
   font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-success__icon circle,
+  .registration-success__icon path {
+    stroke-dashoffset: 0;
+  }
 }

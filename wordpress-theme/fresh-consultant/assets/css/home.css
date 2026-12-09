@@ -5,6 +5,7 @@
   height: 650px;
   color: #fff;
   background: linear-gradient(180deg, #434b5b, #1b2131);
+  animation: fresh-hero-zoom 14s ease-out both;
 }
 
 .home-hero::after {
@@ -37,9 +38,14 @@
   z-index: 2;
 }
 
+.home-hero__content > * {
+  animation: fresh-fade-up 0.8s backwards;
+}
+
 .home-hero__label {
   font: 500 20px/28px var(--font-body);
   margin-bottom: 4px;
+  animation-delay: 0.15s;
 }
 
 .home-hero__title {
@@ -49,6 +55,7 @@
   line-height: 45px;
   max-width: 700px;
   padding-left: 36px;
+  animation-delay: 0.3s;
 }
 
 .home-hero__title::before {
@@ -208,6 +215,7 @@
   width: 540px;
   height: 540px;
   border: 64px solid rgba(29, 78, 163, 0.06);
+  animation: fresh-spin 40s linear infinite;
 }
 
 .training-section--tinted::before {

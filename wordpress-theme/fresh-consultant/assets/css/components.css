@@ -1,3 +1,17 @@
+/* Page Transition & Scroll Reveal */
+main {
+  animation: fresh-page-enter 0.55s ease;
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  animation: fresh-fade-up 0.65s backwards;
+}
+
 /* Icons */
 .icon {
   width: 18px;
@@ -553,6 +567,7 @@ body.has-overlay-header .site-header__search {
   font: 400 13px/18px var(--font-body);
   margin-top: 4px;
   text-decoration: none;
+  transition: color 0.2s;
 }
 
 .site-footer__contact-value:hover {
@@ -836,6 +851,10 @@ body.has-overlay-header .site-header__search {
 
 .accordion-group[open] .accordion-group__chevron {
   transform: rotate(180deg);
+}
+
+.accordion-group[open] .icon-list {
+  animation: fresh-accordion-open 0.4s;
 }
 
 .icon-list {

@@ -12,6 +12,14 @@
   padding: 102px 0 21px;
 }
 
+.detail-hero > * {
+  animation: fresh-fade-up 0.8s backwards;
+}
+
+.detail-hero__content {
+  animation-delay: 0.1s;
+}
+
 .detail-hero__title {
   font-size: 34px;
   line-height: 44px;
@@ -40,6 +48,7 @@
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
   overflow: hidden;
   background: linear-gradient(180deg, #eaf5fc, #c6dbee);
+  animation-delay: 0.3s;
 }
 
 .detail-hero__image {
