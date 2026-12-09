@@ -226,6 +226,11 @@
   border: 48px solid rgba(29, 78, 163, 0.045);
 }
 
+.training-section--tinted > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .training-section--tinted .training-section__title {
   margin-top: 0;
 }
